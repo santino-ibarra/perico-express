@@ -1,0 +1,132 @@
+/* =========================================================
+   Perico Express — Página de retiros para clientes (celular primero)
+   Usa los colores y componentes de ../css/styles.css
+   ========================================================= */
+body.retiro { min-height: 100vh; }
+
+.r-top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(10px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 16px 10px;
+  background: var(--topbar); color: var(--topbar-text);
+}
+.r-top .icon-btn { background: rgba(255, 255, 255, .12); }
+.r-top .brand { flex: 1; min-width: 0; }
+/* Botón para volver a la página de la empresa */
+.r-volver {
+  flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 8px 12px 8px 6px; border-radius: 10px;
+  background: rgba(255, 255, 255, .12); color: var(--topbar-text); text-decoration: none; font-weight: 700; font-size: .9rem;
+}
+.r-volver:hover { background: rgba(255, 255, 255, .22); }
+.r-volver svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.r-main { max-width: 620px; margin: 0 auto; padding: 16px 14px calc(40px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 18px; }
+.r-hero h1 { font-size: 1.45rem; line-height: 1.25; margin: 4px 0 6px; }
+.r-hero p { margin: 0; color: var(--text-muted); }
+.r-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.r-sec-head h2 { font-size: 1.15rem; }
+
+/* ---------- Formulario ---------- */
+.r-form { display: flex; flex-direction: column; gap: 14px; }
+.r-form fieldset { margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.r-form legend { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
+.r-form legend + * { clear: both; }
+.paso { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: .9rem; flex-shrink: 0; }
+.r-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.r-form label .muted { font-weight: 400; }
+.r-form input, .r-form textarea {
+  padding: 12px 13px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 16px;
+}
+.r-form input:focus, .r-form textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--focus); }
+.r-form .invalido { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.r-form textarea { resize: vertical; }
+.r-ubic { width: 100%; padding: 13px; font-size: 1rem; }
+.r-mapa { height: 260px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; z-index: 0; background: var(--surface-2); }
+.r-ayuda { margin: 0; font-size: .85rem; color: var(--text-muted); }
+.r-ayuda.ok { color: var(--primary); font-weight: 600; }
+.r-ayuda.centrado { text-align: center; }
+.r-cant { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; color: var(--text-muted); font-size: .9rem; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); width: 42px; height: 42px; }
+.stepper input { width: 56px; text-align: center; padding: 10px 4px; font-weight: 800; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.r-enviar { width: 100%; padding: 16px; font-size: 1.1rem; }
+.r-error { padding: 12px 14px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-weight: 600; }
+
+/* ---------- Pedido enviado ---------- */
+.r-listo { padding: 28px 20px; text-align: center; }
+.r-listo h1 { font-size: 1.5rem; margin: 6px 0; }
+.r-listo p { margin: 6px 0; }
+.r-listo-ic { width: 72px; height: 72px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.r-listo-ic svg { width: 40px; height: 40px; }
+.r-numero { font-family: Consolas, "Cascadia Mono", monospace; font-size: 2rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+.r-listo-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.r-listo-btns .btn { width: 100%; padding: 13px; }
+
+/* ---------- Mis pedidos ---------- */
+.r-pedidos { display: flex; flex-direction: column; gap: 12px; }
+.r-pedido { padding: 16px; display: flex; flex-direction: column; gap: 8px; border-left: 5px solid var(--warn); }
+.r-pedido.r-asignado { border-left-color: var(--info); }
+.r-pedido.r-retirado { border-left-color: var(--primary); }
+.r-pedido.r-cancelado { border-left-color: var(--text-muted); opacity: .75; }
+.r-ped-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.r-ped-top b { font-size: 1.1rem; }
+.r-chip { padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 800; background: var(--warn-soft); color: var(--warn); }
+.r-asignado .r-chip { background: var(--info-soft); color: var(--info); }
+.r-retirado .r-chip { background: var(--primary-soft); color: var(--primary); }
+.r-cancelado .r-chip { background: var(--surface-2); color: var(--text-muted); }
+.r-ped-txt { margin: 0; font-weight: 600; }
+.r-ped-meta { margin: 0; font-size: .85rem; color: var(--text-muted); }
+.r-pasos { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; counter-reset: paso; }
+.r-pasos li { position: relative; text-align: center; font-size: .76rem; font-weight: 700; color: var(--text-muted); padding-top: 14px; border-top: 4px solid var(--border); border-radius: 2px; }
+.r-pasos li.hecho { color: var(--primary); border-top-color: var(--primary); }
+.r-paqs { list-style: none; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+.r-paqs li { display: flex; justify-content: space-between; gap: 10px; }
+.r-est-paq { font-weight: 700; color: var(--primary); }
+.mono { font-family: Consolas, "Cascadia Mono", monospace; }
+.r-cancelar { align-self: flex-start; color: var(--danger); border-color: transparent; }
+.r-nuevo { width: 100%; margin-top: 12px; padding: 13px; }
+
+/* El mapa no debe quedar por encima del encabezado ni de los avisos */
+.leaflet-container { font: inherit; }
+.r-mapa .leaflet-pane, .r-mapa .leaflet-control { z-index: 1; }
+.toasts { left: 14px; right: 14px; bottom: calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+.toast { width: 100%; }
+
+/* ---------- Cartel para descargar la app ---------- */
+.r-app { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-decoration: none; color: var(--text); border: 1px solid var(--primary); background: var(--primary-soft); }
+.r-app img { border-radius: 12px; flex-shrink: 0; }
+.r-app-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.r-app-txt b { font-size: 1rem; }
+.r-app-txt small { color: var(--text-muted); font-size: .85rem; }
+.r-app-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); flex-shrink: 0; }
+.r-app:hover .r-app-btn { background: var(--primary-hover); }
+.r-app-ayuda { margin: -8px 4px 0; font-size: .85rem; color: var(--text-muted); }
+
+/* ---------- Localidad, precio estimado, quién paga y seguimiento ---------- */
+.r-form select { padding: 12px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.r-precio-est { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .9rem; }
+.r-paga { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.r-paga .r-paga-opt { flex-direction: row; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; }
+.r-paga .r-paga-opt input { accent-color: var(--primary); width: 18px; height: 18px; }
+.r-paga .r-paga-opt:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.r-seguir { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.r-seguir-form { display: flex; gap: 8px; }
+.r-seguir-form input { flex: 1; min-width: 0; padding: 12px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; text-transform: uppercase; }
+.r-paqs a.mono { color: var(--text); font-weight: 700; }
+.r-seguir-form input::placeholder, .s-buscar input::placeholder { text-transform: none; letter-spacing: 0; }
+
+/* ---------- Peso aproximado y precio estimado ---------- */
+.r-peso { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.r-peso-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 600; font-size: .9rem; color: var(--text-muted); }
+.r-peso-top b { font-size: 1.35rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.r-peso input[type="range"] { width: 100%; height: 34px; accent-color: var(--primary); margin: 0; padding: 0; border: 0; background: transparent; }
+.r-peso-escala { display: flex; justify-content: space-between; font-size: .72rem; color: var(--text-muted); margin-top: -6px; }
+.r-estimado { border-radius: 10px; background: var(--primary-soft); color: var(--primary); padding: 10px 12px; font-size: .92rem; line-height: 1.4; }
+.r-estimado b { font-size: 1.25rem; }
+.r-estimado small { display: block; color: var(--text-muted); font-weight: 400; font-size: .8rem; margin-top: 2px; }
+.r-listo-est { margin: 8px 0 0; font-weight: 600; color: var(--primary); }
+.r-precios { margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: .88rem; }
+.r-precios b { color: var(--primary); }
+.r-paqs .r-precio-paq { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Perico Express · Seguí tu paquete</title>
+  <meta name="description" content="Consultá en qué estado está tu paquete de Perico Express.">
+  <meta name="theme-color" content="#0f6e3a">
+  <link rel="icon" href="../retiro/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../retiro/retiro.css">
+  <link rel="stylesheet" href="seguimiento.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('perico_tema'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body class="retiro">
+  <header class="r-top">
+    <!-- Volver a la página de la empresa -->
+    <a class="r-volver" href="../" aria-label="Volver a la página de inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Inicio</span></a>
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" class="logo-bg"/>
+        <path d="M20 40c0-10 6-18 15-18 6 0 10 4 10 9 0 7-7 11-14 11l-6 8-1-7c-3-1-4-2-4-3z" class="logo-bird"/>
+        <path d="M45 30l6 2-6 3z" class="logo-beak"/>
+        <circle cx="38" cy="29" r="2.2" class="logo-eye"/>
+      </svg>
+      <div>
+        <div class="brand-name">Perico <span>Express</span></div>
+        <div class="brand-sub">Seguimiento de envíos</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="r-main">
+    <div class="r-hero">
+      <h1>Seguí tu paquete</h1>
+      <p>Ingresá el código que figura en la etiqueta (empieza con PE).</p>
+    </div>
+
+    <form class="card s-buscar" id="formBuscar">
+      <input name="codigo" id="inputCodigo" placeholder="Ej: PE0000042" autocomplete="off" maxlength="20" aria-label="Código del paquete">
+      <button class="btn primary" type="submit">Buscar</button>
+    </form>
+
+    <section class="card s-resultado hidden" id="resultado" aria-live="polite"></section>
+
+    <p class="r-ayuda centrado"><a href="../retiro/">¿Tenés un paquete para enviar? Pedí que lo retiremos</a></p>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="seguimiento.js"></script>
+</body>
+</html>

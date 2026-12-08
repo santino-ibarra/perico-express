@@ -1,0 +1,14 @@
+# Perico Express — todos los pedidos a la API pasan por index.php
+Options -Indexes
+RewriteEngine On
+
+# Apache a veces no le pasa a PHP el encabezado Authorization (el token de la sesión)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Archivos internos: nunca se sirven directo
+RewriteRule ^(lib|controladores|herramientas|archivos|pruebas)(/|$) - [F,L]
+RewriteRule ^config(\.ejemplo)?\.php$ - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,27 @@
+# ---- Nunca subir: claves y contraseñas ----
+api/config.php
+para-el-hosting/
+privado/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env*
+
+# ---- Datos reales (fotos y firmas de entregas) ----
+api/archivos/comprobantes/*
+!api/archivos/comprobantes/.gitkeep
+
+# ---- Dependencias y compilados ----
+node_modules/
+app-react-native/android/build/
+app-react-native/android/app/build/
+app-react-native/android/.gradle/
+app-react-native/android/local.properties
+app-react-native/.expo/
+*.apk
+
+# ---- Sistema ----
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+/* Página pública de seguimiento (usa los estilos de ../retiro/retiro.css) */
+.s-buscar { padding: 14px; display: flex; gap: 8px; }
+.s-buscar input { flex: 1; min-width: 0; padding: 13px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 17px; text-transform: uppercase; letter-spacing: .5px; }
+.s-buscar input:focus { outline: none; border-color: var(--primary); box-shadow: var(--focus); }
+.s-resultado { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.s-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.s-codigo { font-size: 1.3rem; font-weight: 800; }
+.s-chip { padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: .85rem; background: var(--primary-soft); color: var(--primary); }
+.s-chip.s-transito, .s-chip.s-reparto { background: var(--info-soft); color: var(--info); }
+.s-chip.s-retenido { background: var(--warn-soft); color: var(--warn); }
+.s-chip.s-devuelto { background: var(--surface-2); color: var(--text-muted); }
+.s-texto { margin: 0; font-weight: 600; font-size: 1.02rem; }
+.s-pasos { grid-template-columns: repeat(4, 1fr); }
+.s-datos { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 4px 0 0; font-size: .92rem; }
+.s-datos dt { color: var(--text-muted); }
+.s-datos dd { margin: 0; }
+.s-sub { font-size: 1rem; margin: 8px 0 0; }
+.s-eventos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.s-eventos li { display: flex; flex-direction: column; padding: 8px 12px; border-left: 3px solid var(--primary); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: .92rem; }
+.s-eventos li .muted { font-size: .82rem; }
+.s-error { margin: 0; color: var(--danger); font-weight: 600; }
+.r-ayuda a { color: var(--primary); font-weight: 600; }

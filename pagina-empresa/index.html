@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perico Express</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Perico Express: retiramos tu paquete en tu casa y lo llevamos a destino. Envíos entre Formosa y El Chorro, seguimiento en línea y app para Android.">
+<meta name="theme-color" content="#0f6e3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Página de presentación de Perico Express — sitio independiente (no necesita el sistema ni PHP).
+   Concepto: una "guía de envío" — portada con el código de seguimiento como protagonista,
+   bandas verdes de la marca y tarjetas solo donde hay algo para hacer (seguir, calcular, contactar). */
+:root {
+  --verde: #138a48;        /* acento de la marca */
+  --verde-hondo: #0b3d22;  /* bandas oscuras */
+  --verde-suave: #dff3e7;  /* fondos de íconos y números */
+  --amarillo: #f2b233;     /* pico del perico: un solo detalle */
+  --fondo: #f5f9f6;
+  --fondo-2: #e8f2ec;
+  --superficie: #ffffff;
+  --borde: #d5e6dc;
+  --texto: #10251a;
+  --texto-suave: #4b6657;
+  --sobre-verde: #ffffff;
+  --sombra: 0 1px 2px rgba(11, 61, 34, .06), 0 12px 32px rgba(11, 61, 34, .08);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --cuerpo: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --ancho: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --verde: #44c57b; --verde-hondo: #0a2a18; --verde-suave: #143323; --fondo: #08130d; --fondo-2: #0c1c13;
+    --superficie: #10221a; --borde: #1f3a2b; --texto: #eaf6ee; --texto-suave: #a2c1af; --sobre-verde: #04150b;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --verde: #44c57b; --verde-hondo: #0a2a18; --verde-suave: #143323; --fondo: #08130d; --fondo-2: #0c1c13;
+  --superficie: #10221a; --borde: #1f3a2b; --texto: #eaf6ee; --texto-suave: #a2c1af; --sobre-verde: #04150b;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--cuerpo); font-size: 17px; line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { color: var(--verde); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+.envoltura {
+  width: 100%; max-width: var(--ancho); margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.etiqueta { font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--verde); }
+.titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; }
+.suave { color: var(--texto-suave); }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px;
+  padding: 12px 22px; border-radius: 14px; border: 2px solid var(--verde); background: var(--verde); color: var(--sobre-verde);
+  font: 700 1rem var(--cuerpo); text-decoration: none; cursor: pointer; transition: transform .15s, filter .15s;
+}
+.boton:hover { filter: brightness(1.07); }
+.boton:active { transform: translateY(1px); }
+.boton svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.boton.borde { background: transparent; color: var(--texto); border-color: var(--borde); }
+.boton.borde:hover { border-color: var(--verde); }
+.boton.claro { background: #ffffff; color: #0b3d22; border-color: #ffffff; }
+
+/* ---------- Encabezado ---------- */
+.barra { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.barra .envoltura { display: flex; align-items: center; gap: 18px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
+.marca span { color: var(--verde); }
+.logo { width: 38px; height: 38px; flex: none; }
+.logo .f { fill: var(--verde); } .logo .a { fill: #ffffff; } .logo .p { fill: var(--amarillo); } .logo .o { fill: var(--verde-hondo); }
+.menu { display: flex; gap: 22px; margin-left: auto; }
+.menu a { color: var(--texto-suave); text-decoration: none; font-weight: 600; font-size: .96rem; }
+.menu a:hover { color: var(--verde); }
+.tema { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); display: grid; place-items: center; cursor: pointer; flex: none; }
+.tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* ---------- Portada ---------- */
+.portada .envoltura { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: 56px; align-items: center; padding-block: 64px 72px; }
+.portada h1 { font-size: clamp(2.4rem, 5.6vw, 4.1rem); font-weight: 800; letter-spacing: -.035em; margin-block: 14px 18px; }
+.portada h1 em { font-style: normal; color: var(--verde); }
+.bajada { font-size: 1.15rem; color: var(--texto-suave); max-width: 34em; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.nota { font-size: .9rem; color: var(--texto-suave); margin-top: 12px; }
+
+/* La guía: el código de seguimiento como protagonista */
+.guia { background: var(--superficie); border: 1px solid var(--borde); border-radius: 22px; box-shadow: var(--sombra); overflow: hidden; }
+.guia-cab { background: var(--verde-hondo); color: #e7f6ec; padding: 18px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+.guia-cab b { font-family: var(--display); font-size: 1.15rem; color: #ffffff; }
+.guia-cab span { font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; opacity: .85; }
+.guia-cuerpo { padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.guia label { font-weight: 600; color: var(--texto-suave); font-size: .95rem; }
+.fila { display: flex; gap: 10px; }
+.campo {
+  flex: 1; min-width: 0; width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo);
+  color: var(--texto); font: 700 1.15rem var(--mono); letter-spacing: .06em;
+}
+.campo:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 30%, transparent); }
+.recorrido { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.recorrido li { text-align: center; font-size: .8rem; color: var(--texto-suave); position: relative; padding-top: 32px; }
+.recorrido li::before {
+  content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 50%;
+  background: var(--fondo-2); border: 2px solid var(--borde); display: grid; place-items: center; font: 700 .75rem var(--mono); color: var(--texto-suave); z-index: 1;
+}
+.recorrido li:not(:last-child)::after { content: ""; position: absolute; top: 12px; left: 50%; width: 100%; height: 2px; background: var(--borde); }
+.recorrido li.hecho { color: var(--texto); font-weight: 700; }
+.recorrido li.hecho::before { content: "✓"; background: var(--verde); border-color: var(--verde); color: var(--sobre-verde); }
+.recorrido li.hecho:not(:last-child)::after { background: var(--verde); }
+.resultado { font-size: .95rem; }
+.resultado a { font-weight: 700; }
+
+/* ---------- Secciones ---------- */
+.seccion { padding-block: 84px; }
+.seccion.alterna { background: var(--fondo-2); }
+.cabeza { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.pasos li { display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--verde); padding-top: 18px; }
+.pasos .n { font: 700 .85rem var(--mono); color: var(--verde); letter-spacing: .1em; }
+.pasos h3 { font-size: 1.35rem; font-weight: 800; }
+.pasos p, .servicios p { color: var(--texto-suave); }
+.servicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
+.servicio { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.servicio svg { grid-row: span 2; width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--verde-suave); fill: none; stroke: var(--verde); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.servicio h3 { font-size: 1.12rem; font-weight: 800; }
+
+/* ---------- Tarifa ---------- */
+.tarifa { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.regla { font-size: 1.3rem; }
+.regla b { color: var(--verde); font-family: var(--display); }
+.calc { background: var(--superficie); border: 1px solid var(--borde); border-radius: 22px; padding: 26px; box-shadow: var(--sombra); display: grid; gap: 10px; }
+.calc h3 { font-size: 1.25rem; font-weight: 800; }
+.calc label { color: var(--texto-suave); font-weight: 600; }
+.peso { display: flex; align-items: center; gap: 12px; }
+.peso input[type="range"] { flex: 1; min-width: 0; accent-color: var(--verde); }
+.peso output { font: 700 1.05rem var(--mono); min-width: 5.5em; text-align: right; }
+.precio { font-family: var(--display); font-size: 2.8rem; font-weight: 800; color: var(--verde); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.desglose { font-size: .92rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+
+/* ---------- App ---------- */
+.banda { background: var(--verde-hondo); color: #e7f6ec; }
+.banda .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 84px; }
+.banda .titulo { color: #ffffff; margin-block: 10px 20px; }
+.banda .etiqueta { color: #8fe3b1; }
+.lista { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; font-size: 1.06rem; }
+.lista li { display: flex; gap: 12px; align-items: baseline; }
+.lista li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #44c57b; color: #0b3d22; display: grid; place-items: center; font-weight: 800; font-size: .8rem; transform: translateY(3px); }
+.instalar { margin-top: 22px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 14px; padding: 14px 18px; }
+.instalar summary { cursor: pointer; font-weight: 700; color: #ffffff; }
+.instalar ol { margin: 12px 0 6px; padding-left: 20px; display: grid; gap: 6px; }
+.instalar p { font-size: .95rem; color: #c8e6d4; }
+.instalar a { color: #ffffff; }
+.capturas { display: flex; justify-content: center; gap: 20px; }
+.capturas img { width: 46%; max-width: 240px; height: auto; border-radius: 28px; border: 7px solid #03110a; box-shadow: 0 22px 50px rgba(0, 0, 0, .4); }
+.capturas img + img { transform: translateY(36px); }
+
+/* ---------- Contacto ---------- */
+.contacto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.dato { background: var(--superficie); border: 1px solid var(--borde); border-radius: 18px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+.dato h3 { font-size: 1.2rem; font-weight: 800; }
+.dato ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.dato li { display: grid; gap: 2px; }
+.dato li span { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
+.dato li b, .dato li a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+
+/* ---------- Pie ---------- */
+.pie { border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: .92rem; }
+.pie .envoltura { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 26px; }
+.pie nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.pie a { color: var(--texto-suave); }
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 900px) {
+  .portada .envoltura, .tarifa, .banda .envoltura { grid-template-columns: minmax(0, 1fr); }
+  .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .menu { display: none; }
+  .tema { margin-left: auto; }
+  .portada .envoltura { padding-block: 36px 52px; gap: 36px; }
+  .botones .boton { flex: 1 1 100%; }
+  .seccion { padding-block: 60px; }
+  .pasos, .servicios, .contacto { grid-template-columns: minmax(0, 1fr); }
+  .banda .envoltura { padding-block: 60px 84px; }
+  /* Guía de seguimiento más compacta */
+  .guia-cuerpo { padding: 18px; }
+  .guia-cab { padding: 14px 18px; }
+  .fila .boton { padding-inline: 16px; }
+  .recorrido li { font-size: .72rem; }
+  /* Menos aire entre el texto de la tarifa y la calculadora */
+  .tarifa { gap: 8px; }
+  .cabeza { margin-bottom: 24px; }
+  .precio { font-size: 2.4rem; }
+  .capturas img + img { transform: translateY(24px); }
+  /* Lugar para el cartel "Powered by Netlify", que queda abajo a la derecha */
+  .pie .envoltura { padding-bottom: 96px; }
+}
+@media (max-width: 380px) {
+  .guia-cab span { display: none; }
+  .fila { flex-direction: column; }
+  .fila .boton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .boton { transition: none; } }
+/* =========================================================
+   ANIMACIONES (solo si el visitante no pidió "reducir movimiento")
+   ========================================================= */
+/* Cambio de tema: un círculo que crece desde el botón (View Transitions). Lo maneja el script. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* Navegadores sin View Transitions: los colores cambian de a poco */
+html.tema-suave, html.tema-suave * { transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease !important; }
+.tema.girando svg { animation: girar-icono .6s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes girar-icono { from { transform: rotate(-180deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Portada: los elementos entran uno detrás del otro al abrir la página */
+  .portada .etiqueta, .portada h1, .portada .bajada, .portada .botones, .portada .nota {
+    animation: entrar .8s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .portada .etiqueta { animation-delay: .05s; }
+  .portada h1 { animation-delay: .15s; }
+  .portada .bajada { animation-delay: .3s; }
+  .portada .botones { animation-delay: .45s; }
+  .portada .nota { animation-delay: .55s; }
+  .portada .guia { animation: entrar-tarjeta 1s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  /* El subrayado de "Vos no te movés." se dibuja solo */
+  .portada h1 em { background-image: linear-gradient(currentColor, currentColor); background-size: 0 3px; background-repeat: no-repeat; background-position: 0 95%; animation: subrayar .9s ease 1s forwards; }
+  /* Las etapas del envío aparecen de a una */
+  .portada .recorrido li { animation: entrar .5s ease both; }
+  .portada .recorrido li:nth-child(1) { animation-delay: .9s; }
+  .portada .recorrido li:nth-child(2) { animation-delay: 1.05s; }
+  .portada .recorrido li:nth-child(3) { animation-delay: 1.2s; }
+  .portada .recorrido li:nth-child(4) { animation-delay: 1.35s; }
+  /* Capturas de la app: flotan suavemente */
+  .capturas img { animation: flotar 6s ease-in-out infinite; }
+  .capturas img + img { animation-delay: -3s; }
+
+  /* Secciones: aparecen al bajar (el script agrega .revelar y después .visible) */
+  .anim .revelar { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--retraso, 0s); }
+  .anim .revelar.visible { opacity: 1; transform: none; }
+  .anim .servicio.revelar, .anim .pasos li.revelar { transform: translateY(32px) scale(.97); }
+  .anim .servicio.revelar.visible, .anim .pasos li.revelar.visible { transform: none; }
+  /* Tarjetas: se levantan un poco al pasar el mouse (después de aparecer) */
+  .anim .servicio.visible:hover, .anim .pasos li.visible:hover, .anim .dato.visible:hover { transform: translateY(-4px); transition-delay: 0s; }
+  /* Barra de arriba: sombra cuando se baja */
+  .barra { transition: box-shadow .3s ease; }
+  .barra.con-sombra { box-shadow: 0 6px 24px rgba(0, 0, 0, .12); }
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes entrar-tarjeta { from { opacity: 0; transform: translateY(40px) scale(.96) rotate(-1deg); } to { opacity: 1; transform: none; } }
+@keyframes subrayar { to { background-size: 100% 3px; } }
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+</style>
+<script>
+  // Tema elegido antes (si lo hay); si no, el del celular o la computadora
+  (function () {
+    try { var t = localStorage.getItem('perico_tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Perico Express, inicio">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" class="f"/>
+        <path d="M20 40c0-10 6-18 15-18 6 0 10 4 10 9 0 7-7 11-14 11l-6 8-1-7c-3-1-4-2-4-3z" class="a"/>
+        <path d="M45 30l6 2-6 3z" class="p"/>
+        <circle cx="38" cy="29" r="2.2" class="o"/>
+      </svg>
+      Perico <span>Express</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#tarifa">Tarifa</a>
+      <a href="#app">App</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" id="btnTema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- Portada -->
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">Formosa · El Chorro</p>
+        <h1>Tu paquete viaja. <em>Vos no te movés.</em></h1>
+        <p class="bajada">Pedís el retiro desde el celular, pasamos a buscarlo por tu casa y lo seguís en línea hasta que llega a destino.</p>
+        <div class="botones">
+          <a class="boton" id="btnApk" href="descargas/Perico-Retiros.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Descargar la app
+          </a>
+          <a class="boton borde" id="btnRetiroWeb" href="#app">Cómo pedir un retiro</a>
+        </div>
+        <p class="nota" id="notaApk">App gratuita para Android.</p>
+      </div>
+
+      <form class="guia" id="formSeguir" novalidate>
+        <div class="guia-cab"><b>Seguí tu envío</b><span>Código de etiqueta</span></div>
+        <div class="guia-cuerpo">
+          <label for="codigoSeguir">Escribí el código que figura en la etiqueta del paquete</label>
+          <div class="fila">
+            <input class="campo" id="codigoSeguir" name="c" placeholder="PE0000123" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+            <button class="boton" type="submit">Buscar</button>
+          </div>
+          <ol class="recorrido" aria-label="Etapas de un envío">
+            <li class="hecho" data-n="1">Recibido</li>
+            <li class="hecho" data-n="2">En viaje</li>
+            <li data-n="3">En reparto</li>
+            <li data-n="4">Entregado</li>
+          </ol>
+          <p class="resultado" id="resultadoSeguir" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="seccion" id="como-funciona">
+    <div class="envoltura">
+      <div class="cabeza">
+        <p class="etiqueta">Cómo funciona</p>
+        <h2 class="titulo">Del pedido a la entrega, en tres pasos</h2>
+      </div>
+      <ol class="pasos">
+        <li><span class="n">Paso 1</span><h3>Pedís el retiro</h3><p>En la app marcás tu casa en el mapa, a quién se lo mandamos y cuántos bultos son. Recibís un número de pedido, por ejemplo R-000123. No hace falta crear una cuenta.</p></li>
+        <li><span class="n">Paso 2</span><h3>Lo pasamos a buscar</h3><p>Un repartidor va a tu domicilio. Cada bulto recibe su código, del tipo PE0000123, y una etiqueta para seguirlo.</p></li>
+        <li><span class="n">Paso 3</span><h3>Llega a destino</h3><p>Lo seguís en línea por cada depósito. Al entregarlo, quien lo recibe firma y queda una foto como comprobante.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="seccion alterna" id="servicios">
+    <div class="envoltura">
+      <div class="cabeza">
+        <p class="etiqueta">Servicios</p>
+        <h2 class="titulo">Lo que hacemos por tu envío</h2>
+      </div>
+      <div class="servicios">
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Retiro a domicilio</h3><p>Lo buscamos donde estés, con tu ubicación marcada en el mapa.</p></div>
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Formosa y El Chorro</h3><p>Dos depósitos conectados: tu envío viaja entre las dos ciudades.</p></div>
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><h3>Seguimiento en línea</h3><p>Con el código de la etiqueta ves en qué depósito está y cuándo sale a reparto.</p></div>
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-1 4-5 6-5s2 4 4 4 3-3 6-4"/><path d="M4 21h16"/></svg><h3>Entrega con comprobante</h3><p>Foto del paquete entregado y firma de quien lo recibe.</p></div>
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Pagás como quieras</h3><p>Efectivo, transferencia o Mercado Pago. Paga el que envía o el que recibe.</p></div>
+        <div class="servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><h3>Tus pedidos a mano</h3><p>Desde la app ves si tu retiro está pendiente o si el repartidor ya va en camino.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifa -->
+  <section class="seccion" id="tarifa">
+    <div class="envoltura tarifa">
+      <div class="cabeza">
+        <p class="etiqueta">Tarifa</p>
+        <h2 class="titulo">Un precio claro, según el peso</h2>
+        <p class="regla" id="regla"></p>
+        <p class="suave">Cada kilo o fracción que pase de lo incluido suma el valor por kilo. Llegamos a Formosa capital, El Chorro y otras localidades.</p>
+      </div>
+      <div class="calc">
+        <h3>Calculá tu envío</h3>
+        <label for="pesoCalc">Peso del paquete</label>
+        <div class="peso">
+          <input type="range" id="pesoCalc" min="0.5" max="40" step="0.5" value="12.5">
+          <output id="pesoVer" for="pesoCalc">12,5 kg</output>
+        </div>
+        <p class="precio" id="precioCalc">—</p>
+        <p class="desglose" id="desglose"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section class="banda" id="app">
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">App para Android</p>
+        <h2 class="titulo">Perico Retiros, en tu celular</h2>
+        <ul class="lista">
+          <li>Pedí retiros con la ubicación de tu GPS</li>
+          <li>Mirá el estado de tus pedidos</li>
+          <li>Seguí cada paquete con su código</li>
+        </ul>
+        <a class="boton claro" href="descargas/Perico-Retiros.apk" download id="btnApk2">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Descargar Perico-Retiros.apk
+        </a>
+        <details class="instalar">
+          <summary>¿Cómo la instalo?</summary>
+          <ol>
+            <li>Tocá <b>Descargar</b> y abrí el archivo cuando termine.</li>
+            <li>Si el celular lo pide, permití <b>instalar apps de esta fuente</b>.</li>
+            <li>Si aparece Play Protect: <b>Más detalles → Instalar de todas formas</b>. La app todavía no está en Google Play.</li>
+          </ol>
+          <p id="notaIphone">¿Tenés iPhone? Por ahora la app es solo para Android.</p>
+        </details>
+      </div>
+      <div class="capturas">
+        <img src="img/app-pedir-retiro.webp" alt="La app: pantalla para pedir un retiro, con el precio y el mapa de Formosa" width="270" height="600">
+        <img src="img/app-seguimiento.webp" alt="La app: seguimiento de un paquete entregado, con su recorrido por los depósitos" width="270" height="600">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="seccion" id="contacto">
+    <div class="envoltura">
+      <div class="cabeza">
+        <p class="etiqueta">Contacto</p>
+        <h2 class="titulo">Estamos para ayudarte</h2>
+      </div>
+      <div class="contacto">
+        <div class="dato">
+          <h3>Escribinos</h3>
+          <ul id="listaContacto"></ul>
+          <a class="boton" id="btnWhatsapp" target="_blank" rel="noopener" hidden>Escribinos por WhatsApp</a>
+        </div>
+        <div class="dato">
+          <h3>Nuestros depósitos</h3>
+          <ul id="listaDepositos"></ul>
+          <p class="suave" id="horario" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© <span id="anio">2026</span> Perico Express · Formosa, Argentina</span>
+    <nav aria-label="Enlaces" id="enlacesPie"></nav>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DATOS DE LA EMPRESA — cambiar acá (lo que quede vacío '' no se muestra)
+   ========================================================= */
+var EMPRESA = {
+  whatsapp: '3704791641', // con código de área, sin 0 ni 15
+  telefono: '',      // como se muestra. Ej: '370 4123456'
+  email: 'santinoibarra123@gmail.com',
+  instagram: 'santinoibarra07',   // usuario sin @
+  horario: '',       // Ej: 'Lunes a viernes de 8 a 18'
+  depositos: [
+    { nombre: 'Depósito Formosa', direccion: '' },
+    { nombre: 'Depósito El Chorro', direccion: '' }
+  ],
+  // Dirección del sistema (Hostinger) cuando esté publicado, ej: 'https://perico.hostingersite.com/'
+  // Con ella se activan "Pedir retiro desde la web", el seguimiento y "Acceso del personal".
+  sitioSistema: '',
+  // Tarifa: hasta kg_incluidos se cobra precio_base; cada kg (o fracción) de más suma precio_kg_extra
+  tarifa: { precio_base: 25000, kg_incluidos: 10, precio_kg_extra: 1000 }
+};
+
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var pesos = function (n) { return '$ ' + Math.round(n).toLocaleString('es-AR'); }; // espacio que no corta la línea
+  var sitio = EMPRESA.sitioSistema ? EMPRESA.sitioSistema.replace(/\/?$/, '/') : '';
+
+  // Tema: el botón alterna y se recuerda en este navegador
+  // Al cambiar de tema, el nuevo color "barre" la pantalla con un círculo que sale del botón
+  var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#btnTema').addEventListener('click', function () {
+    var raiz = document.documentElement, boton = this;
+    var actual = raiz.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var nuevo = actual === 'dark' ? 'light' : 'dark';
+    var aplicar = function () {
+      raiz.setAttribute('data-theme', nuevo);
+      try { localStorage.setItem('perico_tema', nuevo); } catch (e) {}
+    };
+    // El ícono (sol / luna) entra girando
+    boton.classList.remove('girando'); void boton.offsetWidth; boton.classList.add('girando');
+    if (sinMovimiento) { aplicar(); return; }
+    if (!document.startViewTransition) {
+      // Navegadores más viejos: los colores cambian de a poco
+      raiz.classList.add('tema-suave');
+      aplicar();
+      setTimeout(function () { raiz.classList.remove('tema-suave'); }, 550);
+      return;
+    }
+    var r = boton.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(aplicar).ready.then(function () {
+      raiz.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radio + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+  });
+
+  // Las secciones aparecen de a poco al bajar (si el visitante no pidió "reducir movimiento")
+  if (!sinMovimiento && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    var grupos = ['.seccion .cabeza', '.pasos > li', '.servicio', '.calc', '.banda .envoltura > div:first-child > *', '.capturas', '.dato'];
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    grupos.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        // En las grillas, cada tarjeta entra un poquito después que la anterior
+        var orden = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.setProperty('--retraso', Math.min(orden, 5) * 0.09 + 's');
+        el.classList.add('revelar');
+        obs.observe(el);
+      });
+    });
+    // Sombra en la barra de arriba al bajar
+    var barra = document.querySelector('.barra');
+    var sombra = function () { barra.classList.toggle('con-sombra', scrollY > 10); };
+    addEventListener('scroll', sombra, { passive: true });
+    sombra();
+  }
+
+  // iPhone: la app es solo para Android
+  var esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (esIOS) {
+    $('#notaApk').textContent = sitio ? 'En iPhone, pedí el retiro desde la web.' : 'Por ahora la app es solo para Android.';
+  }
+  if (sitio) {
+    $('#btnRetiroWeb').href = sitio + 'retiro/';
+    $('#btnRetiroWeb').textContent = 'Pedir un retiro desde la web';
+    $('#btnRetiroWeb').target = '_blank';
+    $('#notaIphone').innerHTML = '¿Tenés iPhone? Pedí el retiro desde <a href="' + esc(sitio) + 'retiro/" target="_blank" rel="noopener">la web</a> y agregala a tu pantalla de inicio.';
+  }
+
+  // Seguimiento: arma el enlace al seguimiento del sistema
+  $('#formSeguir').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cod = $('#codigoSeguir').value.trim().toUpperCase().replace(/\s+/g, '');
+    $('#codigoSeguir').value = cod;
+    var res = $('#resultadoSeguir');
+    if (!cod) { res.textContent = 'Escribí el código de la etiqueta (por ejemplo PE0000123).'; return; }
+    if (sitio) {
+      res.innerHTML = '<a href="' + esc(sitio) + 'seguimiento/?c=' + encodeURIComponent(cod) + '" target="_blank" rel="noopener">Ver dónde está ' + esc(cod) + ' →</a>';
+    } else {
+      res.textContent = 'Seguí ' + cod + ' desde la app: pestaña Seguimiento.';
+    }
+  });
+
+  // Calculadora de tarifa (la misma regla que usa el sistema)
+  var t = EMPRESA.tarifa;
+  $('#regla').innerHTML = '<b>' + pesos(t.precio_base) + '</b> por paquete hasta ' + String(t.kg_incluidos).replace('.', ',') +
+    ' kg, y <b>' + pesos(t.precio_kg_extra) + '</b> por cada kilo de más.';
+  function calcular() {
+    var kg = parseFloat($('#pesoCalc').value);
+    var extra = Math.max(0, Math.ceil(Math.round((kg - t.kg_incluidos) * 1000) / 1000));
+    $('#pesoVer').textContent = String(kg).replace('.', ',') + ' kg';
+    $('#precioCalc').textContent = pesos(t.precio_base + extra * t.precio_kg_extra);
+    $('#desglose').textContent = extra
+      ? pesos(t.precio_base) + ' + ' + extra + ' kg × ' + pesos(t.precio_kg_extra)
+      : 'Precio base: hasta ' + t.kg_incluidos + ' kg';
+  }
+  $('#pesoCalc').addEventListener('input', calcular);
+  calcular();
+
+  // Contacto
+  var items = [];
+  if (EMPRESA.whatsapp) items.push('<li><span>WhatsApp</span><b>' + esc(EMPRESA.whatsapp.replace(/^(\d{3})(\d+)$/, '$1 $2')) + '</b></li>');
+  if (EMPRESA.telefono) items.push('<li><span>Teléfono</span><a href="tel:' + esc(EMPRESA.telefono.replace(/[^\d+]/g, '')) + '">' + esc(EMPRESA.telefono) + '</a></li>');
+  if (EMPRESA.email) items.push('<li><span>Email</span><a href="mailto:' + esc(EMPRESA.email) + '">' + esc(EMPRESA.email) + '</a></li>');
+  if (EMPRESA.instagram) items.push('<li><span>Instagram</span><a href="https://instagram.com/' + esc(EMPRESA.instagram) + '" target="_blank" rel="noopener">@' + esc(EMPRESA.instagram) + '</a></li>');
+  if (!items.length && !EMPRESA.whatsapp) items.push('<li><b>Pedí tu retiro desde la app y te contactamos.</b></li>');
+  $('#listaContacto').innerHTML = items.join('');
+  if (EMPRESA.whatsapp) {
+    var w = $('#btnWhatsapp');
+    w.href = 'https://wa.me/549' + EMPRESA.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola Perico Express, quería consultar por un envío.');
+    w.hidden = false;
+  }
+  $('#listaDepositos').innerHTML = EMPRESA.depositos.map(function (d) {
+    return d.direccion ? '<li><span>' + esc(d.nombre) + '</span><b>' + esc(d.direccion) + '</b></li>' : '<li><b>' + esc(d.nombre) + '</b></li>';
+  }).join('');
+  if (EMPRESA.horario) { $('#horario').textContent = 'Horario: ' + EMPRESA.horario; $('#horario').hidden = false; }
+
+  // Pie
+  $('#anio').textContent = new Date().getFullYear();
+  var pie = ['<a href="#app">Descargar la app</a>', '<a href="#tarifa">Tarifa</a>'];
+  if (sitio) pie.push('<a href="' + esc(sitio) + 'sistema/" target="_blank" rel="noopener">Acceso del personal</a>');
+  $('#enlacesPie').innerHTML = pie.join('');
+})();
+</script>
+</body>
+</html>
