@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "Perico Express",
+    "slug": "perico-retiros",
+    "version": "2.5.1",
+    "orientation": "portrait",
+    "icon": "./assets/icono-perico.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pericoexpress.retiros",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Usamos tu ubicación para saber dónde pasar a buscar el paquete."
+      }
+    },
+    "android": {
+      "package": "com.pericoexpress.retiros",
+      "versionCode": 8,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icono-perico.png",
+        "backgroundColor": "#0f6e3a"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Usamos tu ubicación para saber dónde pasar a buscar el paquete."
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "backgroundColor": "#0f6e3a",
+    "splash": {
+      "image": "./assets/icono-perico.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f6e3a"
+    }
+  }
+}
